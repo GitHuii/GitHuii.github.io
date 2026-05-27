@@ -292,7 +292,7 @@ function ButtonLink({ href, children, variant = "primary" }) {
       className={cn(
         "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition focus:outline-none focus:ring-4 focus:ring-sky-500/20",
         variant === "primary"
-          ? "bg-slate-950 text-white shadow-lg shadow-slate-300/60 hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white dark:shadow-black/30"
+          ? "border border-slate-300 bg-white text-slate-950 shadow-lg shadow-slate-300/60 hover:border-slate-400 hover:bg-slate-50 dark:border-white/20 dark:bg-slate-950 dark:text-white dark:hover:bg-slate-900 dark:shadow-black/30"
           : "border border-slate-200 bg-white/70 text-slate-800 backdrop-blur-xl hover:border-slate-300 hover:bg-white dark:border-white/10 dark:bg-white/10 dark:text-white dark:hover:bg-white/15",
       )}
     >
