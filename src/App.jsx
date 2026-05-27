@@ -8,7 +8,7 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Suspense, lazy, useEffect, useState } from "react";
 import {
   achievements,
@@ -218,28 +218,9 @@ function Navbar({ dark, setDark }) {
   );
 }
 
-function MagneticHeroCard() {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 120, damping: 18 });
-  const springY = useSpring(y, { stiffness: 120, damping: 18 });
-  const rotateX = useTransform(springY, [-40, 40], [5, -5]);
-  const rotateY = useTransform(springX, [-40, 40], [-5, 5]);
-
-  function handleMove(event) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    x.set(event.clientX - rect.left - rect.width / 2);
-    y.set(event.clientY - rect.top - rect.height / 2);
-  }
-
+function HeroProfileCard() {
   return (
-    <motion.div
-      style={{ rotateX, rotateY }}
-      onMouseMove={handleMove}
-      onMouseLeave={() => {
-        x.set(0);
-        y.set(0);
-      }}
+    <div
       className="relative mx-auto mt-12 max-w-md rounded-lg border border-slate-200/80 bg-slate-950 p-5 text-white shadow-2xl shadow-slate-200/70 backdrop-blur-2xl dark:border-white/10 dark:shadow-black/30 lg:mt-0"
     >
       <div className="flex items-center justify-between">
@@ -257,20 +238,17 @@ function MagneticHeroCard() {
           ["Backend", "ASP.NET Core, REST APIs, JWT"],
           ["NLP", "PhoBERT, mBERT, XLM-RoBERTa"],
           ["Data", "SQL Server, MySQL, EF"],
-        ].map(([label, value], index) => (
-          <motion.div
+        ].map(([label, value]) => (
+          <div
             key={label}
-            initial={{ width: "62%" }}
-            animate={{ width: ["62%", "100%", "78%"] }}
-            transition={{ delay: index * 0.25, duration: 3, repeat: Infinity, repeatType: "mirror" }}
             className="rounded-lg border border-white/10 bg-white/[0.06] p-4"
           >
             <p className="text-xs uppercase tracking-[0.22em] text-slate-400">{label}</p>
             <p className="mt-2 text-sm font-medium text-white">{value}</p>
-          </motion.div>
+          </div>
         ))}
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -314,7 +292,7 @@ function ButtonLink({ href, children, variant = "primary" }) {
       className={cn(
         "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition focus:outline-none focus:ring-4 focus:ring-sky-500/20",
         variant === "primary"
-          ? "bg-slate-950 text-white shadow-lg shadow-slate-300/60 hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:shadow-black/30"
+          ? "bg-slate-950 text-white shadow-lg shadow-slate-300/60 hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white dark:shadow-black/30"
           : "border border-slate-200 bg-white/70 text-slate-800 backdrop-blur-xl hover:border-slate-300 hover:bg-white dark:border-white/10 dark:bg-white/10 dark:text-white dark:hover:bg-white/15",
       )}
     >
@@ -376,7 +354,7 @@ function Hero() {
         </motion.div>
 
         <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.18 }}>
-          <MagneticHeroCard />
+          <HeroProfileCard />
         </motion.div>
       </div>
     </section>
