@@ -15,7 +15,7 @@ import {
   ShieldCheck,
   Sparkles,
   Trophy,
-} from "lucide-react";
+} from "lucide-vue-next";
 
 export const profile = {
   name: "Nguyễn Viết Huy",
