@@ -2,7 +2,11 @@
 import { ArrowUpRight } from "lucide-vue-next";
 import { computed } from "vue";
 import { formatShortDateVi } from "../utils/date";
-import { buildTikTokWebSearchUrl, openTikTokRecipe } from "../utils/tiktok";
+import {
+  getMobilePlatform,
+  getTikTokAnchorHref,
+  handleTikTokLinkClick,
+} from "../utils/tiktok";
 
 const props = defineProps({
   meal: {
@@ -40,6 +44,8 @@ const sideDishes = computed(() => {
   return props.meal.sides.filter((item) => item && item.name);
 });
 
+const isDesktop = computed(() => getMobilePlatform() === "desktop");
+
 const hasExplicitVideo = (item) =>
   Boolean(item?.videoUrl && typeof item.videoUrl === "string" && item.videoUrl.trim());
 
@@ -47,9 +53,18 @@ const mainRecipeLink = computed(() => {
   const main = props.meal?.main;
   if (!main?.name) return "";
   if (main.videoUrl === false) return "";
-  if (hasExplicitVideo(main)) return main.videoUrl.trim();
-  return buildTikTokWebSearchUrl(main.name);
+  return getTikTokAnchorHref({
+    dishName: main.name,
+    explicitUrl: hasExplicitVideo(main) ? main.videoUrl : "",
+  });
 });
+
+function getExplicitHref(item) {
+  return getTikTokAnchorHref({
+    dishName: item?.name || "",
+    explicitUrl: hasExplicitVideo(item) ? item.videoUrl : "",
+  });
+}
 
 const mainRecipeLabel = computed(() =>
   hasExplicitVideo(props.meal?.main)
@@ -58,7 +73,7 @@ const mainRecipeLabel = computed(() =>
 );
 
 function handleRecipeClick(event, item) {
-  openTikTokRecipe(event, {
+  handleTikTokLinkClick(event, {
     dishName: item?.name || "",
     explicitUrl: hasExplicitVideo(item) ? item.videoUrl : "",
   });
@@ -109,8 +124,8 @@ function handleRecipeClick(event, item) {
             <a
               v-if="mainRecipeLink"
               :href="mainRecipeLink"
-              target="_blank"
-              rel="noopener noreferrer"
+              :target="isDesktop ? '_blank' : undefined"
+              :rel="isDesktop ? 'noopener noreferrer' : undefined"
               class="mt-1 inline-flex items-center gap-0.5 text-[14px] font-medium text-[var(--accent)] underline decoration-[var(--accent)]/45 underline-offset-4 transition hover:decoration-[var(--accent)] active:opacity-70"
               @click="handleRecipeClick($event, meal.main)"
             >
@@ -144,9 +159,9 @@ function handleRecipeClick(event, item) {
 
             <a
               v-if="hasExplicitVideo(meal.veggie)"
-              :href="meal.veggie.videoUrl"
-              target="_blank"
-              rel="noopener noreferrer"
+              :href="getExplicitHref(meal.veggie)"
+              :target="isDesktop ? '_blank' : undefined"
+              :rel="isDesktop ? 'noopener noreferrer' : undefined"
               class="mt-1 inline-flex items-center gap-0.5 text-[14px] font-medium text-[var(--accent)] underline decoration-[var(--accent)]/45 underline-offset-4 transition hover:decoration-[var(--accent)] active:opacity-70"
               @click="handleRecipeClick($event, meal.veggie)"
             >
@@ -175,9 +190,9 @@ function handleRecipeClick(event, item) {
                 {{ side.name }}
                 <a
                   v-if="hasExplicitVideo(side)"
-                  :href="side.videoUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  :href="getExplicitHref(side)"
+                  :target="isDesktop ? '_blank' : undefined"
+                  :rel="isDesktop ? 'noopener noreferrer' : undefined"
                   class="ml-1 inline-flex items-center text-[13px] font-medium text-[var(--accent)] underline underline-offset-3"
                   @click="handleRecipeClick($event, side)"
                 >
