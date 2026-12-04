@@ -1,0 +1,19 @@
+{
+  "name": "Thực đơn bữa tối của Huy",
+  "short_name": "Thực đơn tối",
+  "description": "Xem nhanh bữa tối hôm nay gồm món chính, món rau, món phụ và video cách nấu.",
+  "start_url": "/meal/",
+  "scope": "/meal/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f1e7",
+  "theme_color": "#a3472b",
+  "icons": [
+    {
+      "src": "/meal/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

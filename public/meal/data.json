@@ -1,0 +1,474 @@
+{
+  "title": "Thực đơn bữa tối của Huy",
+  "updatedAt": "2026-12-05",
+  "meals": [
+    {
+      "date": "2026-12-07",
+      "main": {
+        "name": "Đùi gà lọc xương sốt Teriyaki",
+        "amount": "300g",
+        "image": "/meal/images/dui-ga-teriyaki.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Cải bó xôi luộc chấm xì dầu tỏi",
+        "amount": "200g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm rắc mè", "amount": "350g" },
+        { "name": "Kim chi lá", "amount": "50g" },
+        { "name": "Sữa chua", "amount": "100g" }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "main": {
+        "name": "Thịt nạc vai xay sốt cà chua",
+        "amount": "260g",
+        "image": "/meal/images/thit-nac-vai-sot-ca.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Giá đỗ luộc chấm mắm tỏi ớt",
+        "amount": "200g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm trắng", "amount": "350g" },
+        { "name": "Đậu non hấp xì dầu", "amount": "100g" },
+        { "name": "Dưa chuột", "amount": "100g" }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "main": {
+        "name": "Cá rô phi phi lê áp chảo bơ tỏi chanh",
+        "amount": "300g",
+        "image": "/meal/images/ca-ro-phi-bo-toi.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Bắp cải sợi (bỏ gân) luộc",
+        "amount": "200g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Khoai tây nướng NCKD (hoặc 300g cơm)", "amount": "350g" },
+        { "name": "Rong biển", "amount": "10g" }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "main": {
+        "name": "Bò xào hành tây lửa lớn",
+        "amount": "280g bò",
+        "image": "/meal/images/bo-xao-hanh-tay.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Bí đỏ luộc chín mềm",
+        "amount": "200g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm trắng", "amount": "350g" },
+        { "name": "Trứng ốp", "amount": "1 quả (~55g)" },
+        { "name": "Dưa chuột muối xổi", "amount": "100g" }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "main": {
+        "name": "Đùi gà nướng mật ong bơ tỏi NCKD",
+        "amount": "300g",
+        "image": "/meal/images/dui-ga-mat-ong-bo-toi.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Cà rốt + củ cải trắng luộc",
+        "amount": "200g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm trắng", "amount": "300g" },
+        { "name": "Canh rong biển đậu phụ", "amount": "100g đậu" },
+        { "name": "Củ cải vàng", "amount": "50g" }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "main": {
+        "name": "Thịt rang cháy cạnh",
+        "amount": "200g nạc vai + 100g ba chỉ",
+        "image": "/meal/images/thit-rang-chay-canh.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Mồng tơi tuốt lá luộc (hoặc canh nhạt)",
+        "amount": "200g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm trắng", "amount": "350g" },
+        { "name": "Kim chi lá", "amount": "50g" },
+        { "name": "Cà chua bi", "amount": "100g" }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "main": {
+        "name": "Bò xốt vang",
+        "amount": "300g bò + 100g cà rốt + 150g khoai tây",
+        "image": "/meal/images/bo-xot-vang.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Cà rốt trong xốt + xà lách búp mỡ",
+        "amount": "100g + 150g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Bánh mì (2 ổ) hoặc 300g cơm", "amount": "160g" },
+        { "name": "Sữa chua", "amount": "100g" }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "main": {
+        "name": "Cá saba phi lê nướng muối ớt NCKD",
+        "amount": "300g",
+        "image": "/meal/images/ca-saba-muoi-ot.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Giá đỗ + cà rốt sợi luộc chần",
+        "amount": "200g + 50g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm trắng", "amount": "350g" },
+        { "name": "Đậu phụ luộc xì dầu gừng", "amount": "100g" },
+        { "name": "Dưa chuột", "amount": "100g" }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "main": {
+        "name": "Đùi gà rang mắm tỏi",
+        "amount": "300g lọc xương",
+        "image": "/meal/images/dui-ga-rang-mam-toi.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Lá cải thảo (bỏ cọng dày) luộc",
+        "amount": "200g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm trắng", "amount": "350g" },
+        { "name": "Trứng ngâm tương", "amount": "1 quả (~55g)" },
+        { "name": "Cà chua lát", "amount": "100g" }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "main": {
+        "name": "Nạc vai áp chảo sốt tiêu đen",
+        "amount": "280g",
+        "image": "/meal/images/nac-vai-tieu-den.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Nấm đùi gà thái lát luộc chấm xì dầu",
+        "amount": "200g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm trắng", "amount": "350g" },
+        { "name": "Kim chi lá", "amount": "50g" },
+        { "name": "Rong biển sấy", "amount": "10g" }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "main": {
+        "name": "Bò lúc lắc",
+        "amount": "280g bò + 80g ớt chuông + 70g hành tây",
+        "image": "/meal/images/bo-luc-lac.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Ớt chuông & hành tây + xà lách tươi",
+        "amount": "150g + 150g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Khoai tây NCKD (hoặc 300g cơm)", "amount": "350g" },
+        { "name": "Sữa chua", "amount": "100g" }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "main": {
+        "name": "Cá diêu hồng phi lê sốt cà chua",
+        "amount": "300g",
+        "image": "/meal/images/ca-nuong-mat-ong.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Bí đao gọt vỏ luộc chấm mắm/muối vừng",
+        "amount": "200g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm trắng", "amount": "350g" },
+        { "name": "Đậu phụ NCKD sốt chung", "amount": "100g" },
+        { "name": "Dưa chuột", "amount": "100g" }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "main": {
+        "name": "Đùi gà xào gừng sả ớt",
+        "amount": "300g lọc xương",
+        "image": "/meal/images/dui-ga-xao-gung-sa.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Cải bó xôi luộc chấm nước mắm",
+        "amount": "200g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm trắng", "amount": "350g" },
+        { "name": "Trứng ốp", "amount": "1 quả (~55g)" },
+        { "name": "Dưa chuột muối xổi", "amount": "100g" }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "main": {
+        "name": "Nạc vai đầu giòn nướng sả ngũ vị NCKD",
+        "amount": "300g",
+        "image": "/meal/images/nac-vai-nuong-sa.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Xà lách romaine + dưa chuột + cà rốt",
+        "amount": "150g + 100g + 50g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Bún tươi (hoặc 300g cơm)", "amount": "250g" },
+        { "name": "Đậu phụ NCKD", "amount": "100g" }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "main": {
+        "name": "Bò xào nấm đùi gà & giá đỗ",
+        "amount": "280g bò",
+        "image": "/meal/images/bo-xao-hanh-tay.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Nấm & giá đỗ xào bò + cải bó xôi luộc",
+        "amount": "220g + 100g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm trắng", "amount": "350g" },
+        { "name": "Kim chi lá", "amount": "50g" },
+        { "name": "Củ cải vàng", "amount": "50g" }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "main": {
+        "name": "Cá basa phi lê nướng giấy bạc sả ớt nghệ",
+        "amount": "300g",
+        "image": "/meal/images/ca-ro-phi-bo-toi.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Rau ngót tuốt lá luộc (hoặc canh nhạt)",
+        "amount": "200g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm trắng", "amount": "350g" },
+        { "name": "Trứng ngâm tương", "amount": "1 quả (~55g)" },
+        { "name": "Dưa chuột & cà chua", "amount": "100g" }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "main": {
+        "name": "Gà rán miếng giòn da NCKD",
+        "amount": "150g đùi + 150g ức",
+        "image": "/meal/images/ga-ran-gion-da.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Bắp cải sợi (bỏ gân) luộc chấm xì dầu",
+        "amount": "200g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm trắng", "amount": "350g" },
+        { "name": "Canh rong biển đậu phụ", "amount": "100g đậu" },
+        { "name": "Sữa chua", "amount": "100g" }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "main": {
+        "name": "Bò áp chảo Steak sốt bơ tỏi tiêu",
+        "amount": "300g",
+        "image": "/meal/images/nac-vai-tieu-den.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Cà rốt + nấm đùi gà luộc chấm tiêu chanh",
+        "amount": "200g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Khoai tây nướng NCKD (hoặc 160g bánh mì)", "amount": "400g" },
+        { "name": "Xà lách", "amount": "120g" }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "main": {
+        "name": "Thịt băm rang sả ớt nấm hương mộc nhĩ",
+        "amount": "280g",
+        "image": "/meal/images/thit-rang-chay-canh.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Giá đỗ luộc chín tới chấm xì dầu",
+        "amount": "200g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm trắng", "amount": "350g" },
+        { "name": "Đậu non hấp xì dầu", "amount": "150g" },
+        { "name": "Dưa chuột", "amount": "100g" }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "main": {
+        "name": "Cá saba phi lê nướng sốt Teriyaki NCKD",
+        "amount": "300g",
+        "image": "/meal/images/ca-saba-muoi-ot.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Cải bó xôi + cà rốt lát luộc",
+        "amount": "200g + 80g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm trộn 10g rong biển mè rang", "amount": "350g" },
+        { "name": "Kim chi lá", "amount": "50g" }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "main": {
+        "name": "Đùi gà sốt chua ngọt / sốt me tỏi",
+        "amount": "300g",
+        "image": "/meal/images/dui-ga-teriyaki.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Bí đỏ + củ cải trắng luộc ngọt",
+        "amount": "200g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm trắng", "amount": "350g" },
+        { "name": "Trứng ốp", "amount": "1 quả (~55g)" },
+        { "name": "Dưa chuột", "amount": "100g" }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "main": {
+        "name": "Thịt viên nạc vai nướng NCKD sốt cà",
+        "amount": "280g",
+        "image": "/meal/images/thit-nac-vai-sot-ca.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Lá cải thảo (bỏ cọng cứng) luộc",
+        "amount": "200g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm trắng (hoặc 160g bánh mì)", "amount": "350g" },
+        { "name": "Canh rong biển", "amount": "1 bát" },
+        { "name": "Dưa chuột", "amount": "100g" }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "main": {
+        "name": "Bò cuộn nấm kim châm / lá lốt NCKD",
+        "amount": "280g bò",
+        "image": "/meal/images/bo-luc-lac.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Giá đỗ luộc + xà lách + dưa chuột",
+        "amount": "150g + 100g + 100g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Bún tươi (hoặc 300g cơm)", "amount": "250g" },
+        { "name": "Đậu phụ NCKD", "amount": "100g" }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "main": {
+        "name": "Đùi gà nướng lá chanh / muối ớt NCKD",
+        "amount": "300g",
+        "image": "/meal/images/ga-ran-gion-da.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Bắp cải sợi (bỏ gân) + cà rốt luộc",
+        "amount": "200g + 80g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm trắng", "amount": "350g" },
+        { "name": "Kim chi lá", "amount": "50g" },
+        { "name": "Sữa chua", "amount": "100g" }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "main": {
+        "name": "Cá basa / diêu hồng phi lê nướng mật ong xì dầu",
+        "amount": "300g",
+        "image": "/meal/images/ca-nuong-mat-ong.jpg",
+        "videoUrl": ""
+      },
+      "veggie": {
+        "name": "Cải bó xôi + giá đỗ luộc chấm xì dầu gừng",
+        "amount": "200g + 100g",
+        "videoUrl": ""
+      },
+      "sides": [
+        { "name": "Cơm trộn 10g rong biển", "amount": "350g" },
+        { "name": "Trứng ngâm tương", "amount": "1 quả" },
+        { "name": "Cà chua bi", "amount": "100g" }
+      ]
+    }
+  ]
+}
