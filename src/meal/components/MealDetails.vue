@@ -2,6 +2,7 @@
 import { ArrowUpRight } from "lucide-vue-next";
 import { computed } from "vue";
 import { formatShortDateVi } from "../utils/date";
+import { buildTikTokWebSearchUrl, openTikTokRecipe } from "../utils/tiktok";
 
 const props = defineProps({
   meal: {
@@ -42,21 +43,12 @@ const sideDishes = computed(() => {
 const hasExplicitVideo = (item) =>
   Boolean(item?.videoUrl && typeof item.videoUrl === "string" && item.videoUrl.trim());
 
-function buildTikTokSearchUrl(dishName) {
-  const cleaned = String(dishName || "")
-    .replace(/\(.*?\)/g, "")
-    .replace(/\bNCKD\b/gi, "nồi chiên không dầu")
-    .replace(/\s+/g, " ")
-    .trim();
-  return `https://www.tiktok.com/search?q=${encodeURIComponent(`cách làm ${cleaned}`)}`;
-}
-
 const mainRecipeLink = computed(() => {
   const main = props.meal?.main;
   if (!main?.name) return "";
   if (main.videoUrl === false) return "";
   if (hasExplicitVideo(main)) return main.videoUrl.trim();
-  return buildTikTokSearchUrl(main.name);
+  return buildTikTokWebSearchUrl(main.name);
 });
 
 const mainRecipeLabel = computed(() =>
@@ -64,6 +56,13 @@ const mainRecipeLabel = computed(() =>
     ? "Xem video cách nấu"
     : "Tìm cách nấu trên TikTok",
 );
+
+function handleRecipeClick(event, item) {
+  openTikTokRecipe(event, {
+    dishName: item?.name || "",
+    explicitUrl: hasExplicitVideo(item) ? item.videoUrl : "",
+  });
+}
 </script>
 
 <template>
@@ -113,6 +112,7 @@ const mainRecipeLabel = computed(() =>
               target="_blank"
               rel="noopener noreferrer"
               class="mt-1 inline-flex items-center gap-0.5 text-[14px] font-medium text-[var(--accent)] underline decoration-[var(--accent)]/45 underline-offset-4 transition hover:decoration-[var(--accent)] active:opacity-70"
+              @click="handleRecipeClick($event, meal.main)"
             >
               <span>{{ mainRecipeLabel }}</span>
               <ArrowUpRight :size="15" :stroke-width="2" />
@@ -148,6 +148,7 @@ const mainRecipeLabel = computed(() =>
               target="_blank"
               rel="noopener noreferrer"
               class="mt-1 inline-flex items-center gap-0.5 text-[14px] font-medium text-[var(--accent)] underline decoration-[var(--accent)]/45 underline-offset-4 transition hover:decoration-[var(--accent)] active:opacity-70"
+              @click="handleRecipeClick($event, meal.veggie)"
             >
               <span>Xem cách nấu</span>
               <ArrowUpRight :size="15" :stroke-width="2" />
@@ -178,6 +179,7 @@ const mainRecipeLabel = computed(() =>
                   target="_blank"
                   rel="noopener noreferrer"
                   class="ml-1 inline-flex items-center text-[13px] font-medium text-[var(--accent)] underline underline-offset-3"
+                  @click="handleRecipeClick($event, side)"
                 >
                   Cách nấu
                   <ArrowUpRight :size="13" />
