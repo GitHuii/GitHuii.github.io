@@ -24,48 +24,51 @@ export function getMobilePlatform() {
   return "desktop";
 }
 
-function toAndroidTikTokIntent(httpsUrl) {
-  const stripped = httpsUrl.replace(/^https?:\/\//i, "");
-  const fallback = encodeURIComponent(httpsUrl);
+function toAndroidSearchIntent(dishName) {
+  const encodedKeyword = encodeURIComponent(buildDishKeyword(dishName));
+  const fallback = encodeURIComponent(
+    `https://www.tiktok.com/search?q=${encodedKeyword}`,
+  );
+  // snssdk1233 is registered across both SEA (trill) and global (musically) TikTok builds
+  // and opens the app directly without relying on Android's HTTPS "Open supported links" setting.
   return (
-    `intent://${stripped}` +
-    `#Intent;scheme=https;action=android.intent.action.VIEW;` +
-    `package=com.ss.android.ugc.trill;` +
+    `intent://search?keyword=${encodedKeyword}` +
+    `#Intent;scheme=snssdk1233;action=android.intent.action.VIEW;` +
+    `category=android.intent.category.BROWSABLE;` +
     `S.browser_fallback_url=${fallback};end`
   );
 }
 
 /**
  * Computes the best href to attach directly on the <a> element.
- * On Android (including standalone WebAPK PWA), putting the intent:// URI
- * directly on <a href> without target="_blank" is the most reliable trigger.
  */
 export function getTikTokAnchorHref({ dishName, explicitUrl }) {
-  const webUrl =
-    explicitUrl && explicitUrl.trim()
-      ? explicitUrl.trim()
-      : buildTikTokWebSearchUrl(dishName);
+  const hasExplicit = Boolean(explicitUrl && explicitUrl.trim());
+  const webUrl = hasExplicit
+    ? explicitUrl.trim()
+    : buildTikTokWebSearchUrl(dishName);
 
-  if (getMobilePlatform() === "android" && /^https?:\/\/([^/]*\.)?tiktok\.com/i.test(webUrl)) {
-    return toAndroidTikTokIntent(webUrl);
+  if (getMobilePlatform() === "android") {
+    if (!hasExplicit) {
+      return toAndroidSearchIntent(dishName);
+    }
+    return webUrl;
   }
 
   return webUrl;
 }
 
 /**
- * Click handler for iOS Safari / standalone PWA deep-linking into TikTok (snssdk1233://),
- * while letting Android handle its native <a href="intent://..."> and desktop open a new tab.
+ * Click handler for iOS Safari / standalone PWA deep-linking into TikTok (snssdk1233://).
+ * Cancels the web fallback immediately on window blur (when iOS displays the "Open in TikTok?" dialog)
+ * so Safari does not also navigate in the background.
  */
 export function handleTikTokLinkClick(event, { dishName, explicitUrl }) {
   const platform = getMobilePlatform();
-
-  // Android uses native <a href="intent://..."> directly; Desktop uses <a target="_blank">
   if (platform !== "ios") return;
 
   const hasExplicit = Boolean(explicitUrl && explicitUrl.trim());
   if (hasExplicit) {
-    // Let iOS Universal Links handle direct TikTok video links in same window
     event.preventDefault();
     window.location.href = explicitUrl.trim();
     return;
@@ -75,32 +78,38 @@ export function handleTikTokLinkClick(event, { dishName, explicitUrl }) {
   const encodedKeyword = encodeURIComponent(buildDishKeyword(dishName));
   const webFallback = `https://www.tiktok.com/search?q=${encodedKeyword}`;
 
-  let appOpened = false;
-  const onVisibilityChange = () => {
-    if (document.hidden) {
-      appOpened = true;
-      cleanup();
-    }
-  };
-  const onPageHide = () => {
-    appOpened = true;
+  let handled = false;
+  let timerId = null;
+
+  const markHandled = () => {
+    handled = true;
     cleanup();
   };
-  const cleanup = () => {
-    document.removeEventListener("visibilitychange", onVisibilityChange);
-    window.removeEventListener("pagehide", onPageHide);
+
+  const onVisibilityChange = () => {
+    if (document.hidden) markHandled();
   };
 
-  document.addEventListener("visibilitychange", onVisibilityChange);
-  window.addEventListener("pagehide", onPageHide);
+  const cleanup = () => {
+    if (timerId !== null) {
+      window.clearTimeout(timerId);
+      timerId = null;
+    }
+    window.removeEventListener("blur", markHandled);
+    window.removeEventListener("pagehide", markHandled);
+    document.removeEventListener("visibilitychange", onVisibilityChange);
+  };
 
-  // iOS TikTok (including Vietnam App Store) registers snssdk1233://
+  window.addEventListener("blur", markHandled);
+  window.addEventListener("pagehide", markHandled);
+  document.addEventListener("visibilitychange", onVisibilityChange);
+
   window.location.href = `snssdk1233://search?keyword=${encodedKeyword}`;
 
-  window.setTimeout(() => {
+  timerId = window.setTimeout(() => {
     cleanup();
-    if (!appOpened && !document.hidden) {
+    if (!handled && !document.hidden) {
       window.location.href = webFallback;
     }
-  }, 1300);
+  }, 2500);
 }
