@@ -213,7 +213,7 @@
       "main": {
         "name": "Cá diêu hồng phi lê sốt cà chua",
         "amount": "300g",
-        "image": "/meal/images/ca-nuong-mat-ong.jpg",
+        "image": "/meal/images/ca-dieu-hong-sot-ca.jpg",
         "videoUrl": ""
       },
       "veggie": {
@@ -269,7 +269,7 @@
       "main": {
         "name": "Bò xào nấm đùi gà & giá đỗ",
         "amount": "280g bò",
-        "image": "/meal/images/bo-xao-hanh-tay.jpg",
+        "image": "/meal/images/bo-xao-nam-gia.jpg",
         "videoUrl": ""
       },
       "veggie": {
@@ -288,7 +288,7 @@
       "main": {
         "name": "Cá basa phi lê nướng giấy bạc sả ớt nghệ",
         "amount": "300g",
-        "image": "/meal/images/ca-ro-phi-bo-toi.jpg",
+        "image": "/meal/images/ca-basa-giay-bac.jpg",
         "videoUrl": ""
       },
       "veggie": {
@@ -326,7 +326,7 @@
       "main": {
         "name": "Bò áp chảo Steak sốt bơ tỏi tiêu",
         "amount": "300g",
-        "image": "/meal/images/nac-vai-tieu-den.jpg",
+        "image": "/meal/images/bo-steak-bo-toi.jpg",
         "videoUrl": ""
       },
       "veggie": {
@@ -344,7 +344,7 @@
       "main": {
         "name": "Thịt băm rang sả ớt nấm hương mộc nhĩ",
         "amount": "280g",
-        "image": "/meal/images/thit-rang-chay-canh.jpg",
+        "image": "/meal/images/thit-bam-rang-sa.jpg",
         "videoUrl": ""
       },
       "veggie": {
@@ -363,7 +363,7 @@
       "main": {
         "name": "Cá saba phi lê nướng sốt Teriyaki NCKD",
         "amount": "300g",
-        "image": "/meal/images/ca-saba-muoi-ot.jpg",
+        "image": "/meal/images/ca-saba-teriyaki.jpg",
         "videoUrl": ""
       },
       "veggie": {
@@ -381,7 +381,7 @@
       "main": {
         "name": "Đùi gà sốt chua ngọt / sốt me tỏi",
         "amount": "300g",
-        "image": "/meal/images/dui-ga-teriyaki.jpg",
+        "image": "/meal/images/dui-ga-sot-me-toi.jpg",
         "videoUrl": ""
       },
       "veggie": {
@@ -400,7 +400,7 @@
       "main": {
         "name": "Thịt viên nạc vai nướng NCKD sốt cà",
         "amount": "280g",
-        "image": "/meal/images/thit-nac-vai-sot-ca.jpg",
+        "image": "/meal/images/thit-vien-sot-ca.jpg",
         "videoUrl": ""
       },
       "veggie": {
@@ -419,7 +419,7 @@
       "main": {
         "name": "Bò cuộn nấm kim châm / lá lốt NCKD",
         "amount": "280g bò",
-        "image": "/meal/images/bo-luc-lac.jpg",
+        "image": "/meal/images/bo-cuon-nam-la-lot.jpg",
         "videoUrl": ""
       },
       "veggie": {
@@ -437,7 +437,7 @@
       "main": {
         "name": "Đùi gà nướng lá chanh / muối ớt NCKD",
         "amount": "300g",
-        "image": "/meal/images/ga-ran-gion-da.jpg",
+        "image": "/meal/images/dui-ga-nuong-la-chanh.jpg",
         "videoUrl": ""
       },
       "veggie": {
