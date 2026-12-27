@@ -1,12 +1,21 @@
 import js from '@eslint/js'
 import globals from 'globals'
 import { defineConfig, globalIgnores } from 'eslint/config'
+import reactHooks from 'eslint-plugin-react-hooks'
+import tseslint from 'typescript-eslint'
 
 export default defineConfig([
-  globalIgnores(['dist', 'public', 'ontapdtdm']),
+  globalIgnores(['dist', 'public', 'ontapdtdm', '.claude', '.specify']),
   {
     files: ['**/*.js'],
     extends: [js.configs.recommended],
+    languageOptions: {
+      globals: globals.browser,
+    },
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    extends: [js.configs.recommended, tseslint.configs.recommended, reactHooks.configs.flat.recommended],
     languageOptions: {
       globals: globals.browser,
     },

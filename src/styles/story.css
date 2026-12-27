@@ -1,0 +1,169 @@
+.story {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+}
+
+.story[open] {
+  display: grid;
+  place-items: center;
+  animation: story-in 0.55s var(--ease);
+}
+
+.story::backdrop {
+  background: rgb(43 40 51 / 0.86);
+  backdrop-filter: blur(10px);
+}
+
+@keyframes story-in {
+  from {
+    clip-path: circle(0% at 50% 40%);
+  }
+  to {
+    clip-path: circle(80% at 50% 50%);
+  }
+}
+
+.story-card {
+  position: relative;
+  width: min(100vw, (100dvh - 48px) * 0.5625, 480px);
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+}
+
+.story-stage {
+  position: absolute;
+  inset: 0;
+  background: #3a3643;
+}
+
+.story-big {
+  position: absolute;
+  inset: 0 24px 12%;
+  display: grid;
+  place-items: center;
+  font-size: clamp(72px, 24vw, 124px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.story-text {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 120px 24px 28px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.86) 62%);
+}
+
+.story-text h2 {
+  font-size: 34px;
+}
+
+.story-text p {
+  margin: 6px 0 10px;
+}
+
+.story-text .sample {
+  color: rgb(255 255 255 / 0.82);
+}
+
+.story-bars {
+  position: absolute;
+  inset: 12px 14px auto;
+  z-index: 2;
+  display: flex;
+  gap: 5px;
+}
+
+.story-bars i {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.38);
+}
+
+.story-bars i[data-state='done'],
+.story-bars b {
+  background: #fff;
+}
+
+.story-bars b {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  animation: story-run 6s linear;
+}
+
+@keyframes story-run {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.story-top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 22px 10px 30px 18px;
+  background: linear-gradient(rgb(0 0 0 / 0.6), transparent);
+  pointer-events: none;
+}
+
+.story-top p {
+  flex: 1;
+  font-weight: 500;
+}
+
+.story-top button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  pointer-events: auto;
+}
+
+.story-side {
+  position: absolute;
+  top: 80px;
+  bottom: 0;
+  z-index: 1;
+  width: 50%;
+  padding: 0;
+}
+
+.story-side[data-side='left'] {
+  left: 0;
+  width: 34%;
+}
+
+.story-side[data-side='right'] {
+  right: 0;
+  width: 66%;
+}
+
+.story :focus-visible {
+  outline-color: #fff;
+  outline-offset: -4px;
+}
+
+@media (max-width: 560px) {
+  .story-card {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+}

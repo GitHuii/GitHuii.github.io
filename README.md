@@ -1,16 +1,47 @@
-# React + Vite
+# huii.id.vn
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Trang hồ sơ cá nhân của Nguyễn Viết Huy, chạy trên GitHub Pages tại https://www.huii.id.vn.
 
-Currently, two official plugins are available:
+- `/`: trang chính, React + TypeScript.
+- `/meal/`: trang riêng, Vue + Tailwind.
+- `/ontapdtdm/`: trang riêng, HTML tĩnh trong `public/ontapdtdm/`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Chạy
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Trước khi phát hành: `npm run lint`, `npm run typecheck`, `npm run build`. Đẩy lên nhánh `main` là trang tự phát hành.
 
-## Expanding the ESLint configuration
+## Sửa nội dung
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Mọi nội dung của trang chính nằm trong `src/data/`, mỗi câu có bản `vi` và `en`.
+
+| Muốn sửa | Tệp |
+|---|---|
+| Giới thiệu, dự án, công việc, kỹ năng, quote, tin nổi bật | `profile.ts` |
+| Game, Riot ID | `games.ts` |
+| Ảnh và nguồn ảnh | `photos.ts` |
+| Chữ trên nút, tên các phần | `ui.ts` |
+
+**Thêm mạng xã hội**: dán link vào `url` trong `socials`. Mạng nào để trống thì trang thật không hiện;
+khi xem trên máy (`localhost`) nó vẫn hiện dạng ô "chưa có link" để biết chỗ.
+
+**Thay ảnh minh hoạ bằng ảnh của mình**: chép ảnh vào `public/photos/`, sửa `src`, `width`, `height` và `alt` của ảnh đó
+trong `photos.ts`, đặt `sample: false`, rồi bỏ `small`, `smallWidth` và `credit`.
+Ảnh bìa còn được tải trước trong `index.html`; đổi tên tệp thì sửa cả ở đó.
+
+**Đồ thị kỹ năng**: các nút lấy từ `skills`, đường nối tới dự án lấy từ `skillUses`, cả hai ở `profile.ts`. Tên kỹ năng ở hai
+chỗ phải giống hệt nhau.
+
+**Game và Riot ID**: sửa trong `games.ts`, mỗi game một tranh. Đổi tranh thì chép ảnh rộng khoảng 1600px vào `public/games/`
+rồi sửa dòng `art(...)`, trong đó `focus` là chỗ có khuôn mặt nhân vật. Tranh thuộc Riot Games, được dùng theo [quy định của họ](https://www.riotgames.com/en/legal): trang phải
+miễn phí, không bán hàng, không dùng logo, và giữ dòng thông báo tiếng Anh dưới slider.
+
+**Thêm ảnh đại diện**: điền `avatar` trong `profile`. Khi để `null`, trang hiện chữ cái đầu của tên.
+
+## Quy trình
+
+Dự án dùng [Spec Kit](https://github.com/github/spec-kit). Đặc tả và kế hoạch nằm trong `specs/`.

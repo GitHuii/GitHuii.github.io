@@ -1,0 +1,142 @@
+.workout {
+  padding-block: clamp(40px, 4vw, 56px);
+  overflow: clip;
+}
+
+.workout-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  align-items: center;
+  gap: 32px;
+}
+
+.workout-side {
+  display: grid;
+  gap: 28px;
+}
+
+.workout-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.workout-count {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.workout-tag {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.workout-side .stack h4 {
+  font-size: clamp(40px, 5.8vw, 72px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.workout-copy {
+  max-width: 26em;
+  margin: 16px 0 12px;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.wheel {
+  --a: calc(360deg / var(--count));
+  --base: 180deg;
+  --d: clamp(280px, 31vw, 400px);
+  --rad: clamp(230px, 26vw, 340px);
+  --cx: calc(100% - 60px);
+  --cy: 50%;
+  position: relative;
+  height: clamp(560px, 62vw, 780px);
+  cursor: grab;
+  touch-action: pan-y;
+  border-radius: var(--radius);
+}
+
+.wheel[data-dragging] {
+  cursor: grabbing;
+}
+
+.hub,
+.spoke {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.hub {
+  left: var(--cx);
+  top: var(--cy);
+}
+
+/* --o: cách mục đang chọn bao nhiêu nấc. --near: 1 khi ở đúng chỗ, về 0 khi lệch một nấc. Workout.tsx ghi mỗi khung hình. */
+.spoke {
+  --at: calc(var(--base) + var(--o, 0) * var(--a));
+  transform: rotate(var(--at)) translateX(var(--rad)) rotate(calc(var(--at) * -1));
+}
+
+.plate {
+  width: var(--d);
+  height: var(--d);
+  margin: calc(var(--d) / -2);
+  border-radius: 50%;
+  overflow: hidden;
+  background: #3a3643;
+  transform: scale(calc(0.44 + var(--near, 0) * 0.56));
+}
+
+.spoke:not([data-on]) .plate {
+  cursor: pointer;
+}
+
+.wheel canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .workout-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .workout-side {
+    order: 1;
+    gap: 20px;
+  }
+
+  .wheel {
+    --base: -90deg;
+    --d: clamp(230px, 64vw, 380px);
+    --rad: clamp(200px, 56vw, 330px);
+    --cx: 50%;
+    --cy: calc(var(--d) / 2 + var(--rad));
+    /* Vừa đủ thấy trọn hai ảnh nhỏ hai bên. */
+    height: calc(var(--d) * 0.74 + var(--rad) * 0.5);
+    margin-inline: calc(var(--pad) * -1);
+    border-radius: 0;
+    overflow: clip;
+  }
+
+  .wheel:focus-visible {
+    outline-offset: -4px;
+  }
+}

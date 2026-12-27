@@ -1,0 +1,462 @@
+/* Thanh trên cùng là một miếng kính lỏng nổi trên trang. Phần bẻ cong nền nằm ở Glass.tsx, đây là ánh sáng và màu. */
+.topbar {
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+  align-items: center;
+  gap: clamp(10px, 2vw, 24px);
+  width: calc(100% - 2 * var(--pad) + 16px);
+  max-width: 1168px;
+  height: 58px;
+  margin: 10px auto 14px;
+  padding: 0 10px;
+  border-radius: 999px;
+}
+
+.glass {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(180px 90px at calc(50% + var(--mx, 0) * 50%) calc(50% + var(--my, 0) * 50%), rgb(255 255 255 / 0.5), transparent),
+    /* Đủ sáng để chữ than chì vẫn đạt 4,5:1 khi ảnh đen trôi qua phía sau. */
+    linear-gradient(rgb(255 255 255 / 0.64), rgb(248 245 246 / 0.62));
+  backdrop-filter: blur(14px) saturate(1.7);
+  box-shadow:
+    inset 0 1.5px 1px -0.5px rgb(255 255 255 / 0.95),
+    inset 1.5px 0 1px -1px rgb(255 255 255 / 0.8),
+    inset 0 -1px 1px -0.5px rgb(255 255 255 / 0.7),
+    inset 0 -8px 14px -10px rgb(43 40 51 / 0.22),
+    0 10px 30px -14px rgb(43 40 51 / 0.42),
+    0 0 0 0.5px rgb(43 40 51 / 0.12);
+}
+
+.glass svg {
+  display: block;
+}
+
+.skip {
+  position: absolute;
+  top: 7px;
+  left: 8px;
+  z-index: 1;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-300%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.brand {
+  justify-self: start;
+  padding-left: 14px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.topbar nav {
+  justify-self: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@property --drop-a {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --drop-b {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+.topbar ul {
+  position: relative;
+  display: flex;
+  justify-content: safe center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  transition:
+    --drop-a 0.62s var(--ease),
+    --drop-b 0.34s var(--ease);
+}
+
+.topbar ul[data-way='left'] {
+  transition-duration: 0.34s, 0.62s;
+}
+
+.topbar ul::-webkit-scrollbar {
+  display: none;
+}
+
+/* Giọt kính nằm dưới mục đang xem, rê chuột thì chảy sang mục đang rê. */
+.topbar ul::before {
+  content: '';
+  position: absolute;
+  inset-block: 1px;
+  left: var(--drop-a);
+  width: calc(var(--drop-b) - var(--drop-a));
+  border-radius: 999px;
+  background: linear-gradient(rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.72));
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.9),
+    inset 0 -1px 2px rgb(43 40 51 / 0.12),
+    0 2px 8px -3px rgb(43 40 51 / 0.34);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.topbar ul[data-drop='on']::before {
+  opacity: 1;
+}
+
+.topbar li {
+  position: relative;
+}
+
+.topbar li a {
+  display: block;
+  padding: 9px clamp(10px, 1.1vw, 15px);
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topbar li a:focus-visible {
+  outline-offset: -3px;
+}
+
+.lang {
+  position: relative;
+  justify-self: end;
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgb(43 40 51 / 0.1);
+}
+
+.lang button {
+  min-width: 40px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.lang button[aria-pressed='true'] {
+  background: rgb(255 255 255 / 0.85);
+  box-shadow: 0 1px 4px rgb(43 40 51 / 0.24);
+}
+
+.profile {
+  display: grid;
+  grid-template: 'cover cover cover' auto 'avatar identity identity' auto 'bio bio actions' auto 'stories stories stories' auto / auto minmax(0, 1fr) auto;
+  column-gap: 24px;
+  padding-bottom: clamp(24px, 4vw, 48px);
+}
+
+.cover {
+  grid-area: cover;
+  height: clamp(220px, 36vw, 440px);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #2b2833;
+  position: relative;
+}
+
+.cover .photo {
+  scale: 1.05;
+  translate: calc(var(--mx, 0) * -12px) calc(var(--my, 0) * -8px);
+  transition:
+    translate 0.5s var(--ease),
+    filter 0.5s;
+}
+
+.cover[data-lit='true'] .photo {
+  animation: strike 1.6s linear;
+}
+
+.cover[data-lit='false'] .photo {
+  filter: brightness(0.26) saturate(0.55);
+}
+
+/* Đèn neon khởi động: chớp hai lần rồi sáng hẳn. */
+@keyframes strike {
+  0%,
+  14%,
+  46% {
+    filter: brightness(0.26) saturate(0.55);
+  }
+  20%,
+  38% {
+    filter: brightness(0.85);
+  }
+  62% {
+    filter: brightness(1.22);
+  }
+  100% {
+    filter: none;
+  }
+}
+
+.switch {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: rgb(43 40 51 / 0.72);
+  color: var(--paper);
+  font-size: 15px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.switch:hover {
+  background: rgb(43 40 51 / 0.95);
+}
+
+.switch svg {
+  width: 18px;
+  height: 18px;
+}
+
+.switch:focus-visible {
+  outline-color: var(--paper);
+}
+
+.avatar {
+  grid-area: avatar;
+  position: relative;
+  width: clamp(112px, 14vw, 164px);
+  aspect-ratio: 1;
+  margin: calc(clamp(112px, 14vw, 164px) * -0.56) 0 0 clamp(14px, 3vw, 36px);
+  border: 6px solid var(--paper);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.avatar span {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--paper);
+  font-size: clamp(48px, 6vw, 72px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.identity {
+  grid-area: identity;
+  padding-top: 18px;
+}
+
+.identity h1 {
+  font-size: clamp(32px, 4.4vw, 48px);
+  letter-spacing: -0.025em;
+}
+
+.role {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.cover-note {
+  grid-area: 2 / 3;
+  justify-self: end;
+  padding-top: 14px;
+  text-align: right;
+}
+
+.bio {
+  grid-area: bio;
+  max-width: 34em;
+  margin-top: 24px;
+  font-size: clamp(18px, 1.7vw, 20px);
+}
+
+.profile .actions {
+  grid-area: actions;
+  align-self: end;
+  margin-top: 24px;
+}
+
+/* Hàng mạng xã hội: nút đang rê phồng lên, hai nút bên cạnh phồng theo một nửa. */
+.dock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dock li > * {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--soft);
+  transform-origin: 50% 90%;
+  transition:
+    scale 0.35s var(--ease),
+    background 0.2s,
+    color 0.2s;
+}
+
+.dock li > span:not(.sr) {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--muted);
+}
+
+.dock svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (hover: hover) {
+  .dock li:hover > a {
+    scale: 1.3;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .dock li:hover + li > *,
+  .dock li:has(+ li:hover) > * {
+    scale: 1.12;
+  }
+}
+
+.highlights {
+  grid-area: stories;
+  display: flex;
+  gap: clamp(10px, 3vw, 28px);
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.highlights button {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 0;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.bubble {
+  display: block;
+  width: clamp(58px, 18.5vw, 96px);
+  aspect-ratio: 1;
+  padding: 4px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--ink);
+  transition: box-shadow 0.3s;
+}
+
+[data-viewed] .bubble {
+  box-shadow: 0 0 0 2px rgb(43 40 51 / 0.2);
+}
+
+.bubble > * {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 24px;
+  font-weight: 600;
+  transition: transform 0.4s var(--ease);
+}
+
+.highlights button:hover .bubble > * {
+  transform: scale(0.92);
+}
+
+@media (max-width: 1020px) {
+  .profile {
+    grid-template: 'cover cover cover' auto 'avatar identity identity' auto 'bio bio bio' auto 'actions actions actions' auto 'stories stories stories' auto / auto minmax(0, 1fr) auto;
+  }
+
+  .profile .actions {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .profile {
+    grid-template: 'cover cover' auto 'avatar note' auto 'identity identity' auto 'bio bio' auto 'actions actions' auto 'stories stories' auto / auto minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .cover-note {
+    grid-area: note;
+  }
+
+  .cover {
+    margin-inline: calc(var(--pad) * -0.5);
+    border-radius: 22px;
+  }
+
+  .avatar {
+    margin-left: 4px;
+  }
+
+  .identity {
+    padding-top: 12px;
+  }
+
+  .bio {
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar li a {
+    padding: 9px 9px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    display: flex;
+    padding: 0 8px 0 20px;
+  }
+
+  .brand {
+    padding-left: 0;
+  }
+
+  .topbar nav {
+    flex: 1;
+  }
+
+  .topbar ul {
+    justify-content: safe center;
+    padding-right: 24px;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+  }
+}
